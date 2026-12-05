@@ -1,0 +1,28 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    actor B as Покупатель
+    participant Store as Витрина покупателя
+    participant API as API
+    participant Catalog as Сервис каталога
+    participant Order as Сервис заказов
+    participant Payment as Платёжный интегратор
+    participant PayExt as Платёжный сервис
+
+    B->>Store: Открыть товар
+    Store->>API: Запросить товар
+    API->>Catalog: Получить товар
+    Note over Catalog: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        Catalog->>Catalog: Подменить цену и остаток
+        Catalog-->>API: Ложная цена
+    end
+    API-->>Store: Ложная цена
+    B->>Store: Оформить заказ
+    Store->>API: Создать заказ
+    API->>Order: Создать заказ
+    Order->>Catalog: Проверить цену
+    Catalog-->>Order: Ложная цена
+    Order->>Payment: Платёж по ложной цене
+    Payment->>PayExt: Платёж
+    Note over B,PayExt: Нарушены ЦБ-03, ЦБ-04, ЦБ-07

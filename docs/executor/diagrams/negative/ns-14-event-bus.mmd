@@ -1,0 +1,21 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    participant Payment as Платёжный интегратор
+    participant Bus as Шина событий
+    participant Order as Сервис заказов
+    participant Payout as Сервис расчета с продавцами
+    participant Notify as Сервис уведомлений
+    participant Log as Логирование
+
+    Payment->>Bus: «Оплата прошла» (заказ A)
+    Note over Bus: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        Bus->>Bus: Потерять событие,<br/>внедрить «заказ B выполнен»
+        Bus->>Order: Заказ B выполнен
+    end
+    Order->>Bus: «Заказ B завершён»
+    Bus->>Payout: Начислить продавцу B
+    Bus->>Notify: Уведомить покупателя
+    Bus->>Log: Подмена или пропуск записи
+    Note over Payment,Log: Нарушены ЦБ-03, ЦБ-07, ЦБ-09, ЦБ-10

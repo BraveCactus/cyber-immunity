@@ -1,0 +1,31 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    actor B as Покупатель
+    participant Store as Витрина покупателя
+    actor Support as Служба поддержки
+    participant BackUI as Администрирование и поддержка
+    participant API as API
+    participant SupportSvc as Сервис обращений
+    participant Order as Сервис заказов
+    participant Bus as Шина событий
+    participant Log as Логирование
+
+    B->>Store: Обращение по заказу
+    Store->>API: Создать обращение
+    API->>SupportSvc: Создать обращение
+    Support->>BackUI: Открыть обращение
+    BackUI->>API: Запросить обращение
+    API->>SupportSvc: Получить обращение
+    Note over SupportSvc: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        SupportSvc->>SupportSvc: Подменить id заказа,<br/>выдать чужие данные
+        SupportSvc-->>BackUI: Чужие данные заказа
+    end
+    Support->>BackUI: Приостановить заказ
+    BackUI->>API: Приостановить заказ
+    API->>SupportSvc: Приостановить заказ
+    SupportSvc->>Order: Статус «Приостановлен»
+    Order->>Bus: Событие «заказ приостановлен»
+    Bus->>Log: Журнал
+    Note over B,Order: Нарушены ЦБ-01, ЦБ-03, ЦБ-06

@@ -1,0 +1,24 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    actor B as Покупатель
+    participant Store as Витрина покупателя
+    participant API as API
+    participant Profile as Сервис профилей
+    participant Order as Сервис заказов
+    participant Delivery as Интегратор доставки
+    participant DelivExt as Служба доставки
+
+    B->>Store: Оформить заказ
+    Store->>API: Передать адрес и контакты
+    API->>Profile: Сохранить или получить данные
+    Note over Profile: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        Profile->>Profile: Подменить адрес,<br/>выдать чужие данные
+        Profile-->>API: Чужой адрес и контакты
+    end
+    API->>Order: Создать заказ<br/>с чужим адресом
+    Order->>Delivery: Передать адрес и состав заказа
+    Delivery->>DelivExt: Создать отправление
+    DelivExt-->>Delivery: Идентификатор отправления
+    Note over B,DelivExt: Нарушены ЦБ-01, ЦБ-03

@@ -1,0 +1,26 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    actor Seller as Продавец
+    participant SellerUI as Кабинет продавца
+    participant API as API
+    participant Auth as Сервис аутентификации и ролей
+    participant Catalog as Сервис каталога
+    participant Bus as Шина событий
+    participant Log as Логирование
+
+    Seller->>SellerUI: Изменить товар
+    Note over SellerUI: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        SellerUI->>SellerUI: Подменить id продавца и цену
+        SellerUI->>API: Изменить товар<br/>(украденный токен)
+    end
+    API->>Auth: Проверить токен
+    Auth-->>API: Токен валиден,<br/>роль «продавец»
+    API->>Catalog: Изменить товар<br/>(подменённые данные)
+    Catalog->>Catalog: Проверить владельца<br/>по id из запроса
+    Catalog->>Bus: Событие «товар изменён»
+    Bus->>Log: Запись от имени продавца
+    Catalog-->>API: Изменения приняты
+    API-->>SellerUI: Успех
+    Note over Seller,Catalog: Нарушены ЦБ-04, ЦБ-05

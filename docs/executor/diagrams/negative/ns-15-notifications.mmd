@@ -1,0 +1,18 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "noteBkgColor": "#ffe0e0", "noteBorderColor": "#b03a3a", "noteTextColor": "#7b1f1f", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}}}%%
+sequenceDiagram
+    autonumber
+    participant Bus as Шина событий
+    participant Notify as Сервис уведомлений
+    participant NotifExt as Внешний сервис уведомлений
+    actor B as Покупатель
+    participant Log as Логирование
+
+    Bus->>Notify: Событие «заказ оплачен»<br/>(email покупателя)
+    Note over Notify: КОМПРОМЕТИРОВАН
+    rect rgb(255, 235, 235)
+        Notify->>Notify: Подменить шаблон и адрес,<br/>собрать список email
+        Notify->>NotifExt: Письмо со ссылкой на фишинг
+    end
+    NotifExt-->>B: Письмо
+    Notify->>Log: Запись об отправке
+    Note over Bus,B: Нарушена ЦБ-01
