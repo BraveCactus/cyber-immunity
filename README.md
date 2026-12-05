@@ -29,8 +29,13 @@ cyber-immunity/
 │       ├── diagrams/
 │       │   ├── Architecture.drawio
 │       │   ├── Architecture.drawio.png # диаграмма состояния к HLA
+│       │   ├── negative/ # диаграммы негативных сценариев
+│       │   ├── policy/ # диаграмма политики архитектуры
 │       │   └── scenarios/
+│       ├── architecture-policy.md # политика архитектуры
 │       ├── HLA.md # High-Level Architecture
+│       ├── negative-scenarios.md # негативные сценарии
+│       ├── objectives.md # цели и предположения безопасности
 │       ├── scenarios.md # базовые сценарии использования системы
 │       └── scenarios_HLA.md # сценарии использования в HLA
 ```
