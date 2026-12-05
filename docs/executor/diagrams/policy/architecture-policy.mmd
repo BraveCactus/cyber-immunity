@@ -1,0 +1,103 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 70}}}%%
+flowchart LR
+    BUY["Покупатель"]
+    SELL["Продавец"]
+    ADMIN["Администратор"]
+    SUPPORT["Служба поддержки"]
+    STORE["Витрина покупателя"]
+    SELLERUI["Кабинет продавца"]
+    ADMINUI["Администрирование и поддержка"]
+    API["API"]
+    PROF["Сервис профилей"]
+    CAT["Сервис каталога"]
+    REV["Сервис отзывов"]
+    SUP["Сервис обращений"]
+    ORD["Сервис заказов"]
+    PAY["Платёжный интегратор"]
+    DEL["Интегратор доставки"]
+    SET["Сервис расчета с продавцами"]
+    AUTH["Сервис аутентификации и ролей"]
+    BUS["Шина событий"]
+    LOG["Логирование"]
+    PAYEXT["Платёжный сервис (внешний)"]
+    DELEXT["Служба доставки (внешняя)"]
+    NOTIFEXT["Сервис уведомлений (внешний)"]
+    NOTIF["Сервис уведомлений (внутренний)"]
+    BUY --> STORE
+    SELL --> SELLERUI
+    ADMIN --> ADMINUI
+    SUPPORT --> ADMINUI
+    STORE --> API
+    SELLERUI --> API
+    ADMINUI --> API
+    API -->|токен| AUTH
+    AUTH -->|id, роль| API
+    API -->|заказ| ORD
+    API -->|профиль| PROF
+    API -->|каталог| CAT
+    API -->|отзывы| REV
+    API -->|обращение| SUP
+    ORD -->|адрес| PROF
+    ORD -->|цена| CAT
+    ORD -->|платёж| PAY
+    ORD -->|доставка| DEL
+    SUP -->|проверка| ORD
+    SET -->|выплата| PAY
+    PAY -->|операция| PAYEXT
+    PAYEXT -->|результат| PAY
+    DEL -->|отправление| DELEXT
+    DELEXT -->|статус| DEL
+    NOTIF -->|email| PROF
+    NOTIF -->|письмо| NOTIFEXT
+    NOTIFEXT -->|статус| NOTIF
+    ORD -->|события| BUS
+    PAY -->|события| BUS
+    DEL -->|события| BUS
+    SET -->|начисления| BUS
+    AUTH -->|события входа| BUS
+    BUS -->|события| ORD
+    BUS -->|заказ выполнен| SET
+    BUS -->|уведомление| NOTIF
+    BUS -->|журнал| LOG
+
+    classDef internal fill:#ffffff,stroke:#4a7ebb,color:#1f2937
+    classDef external fill:#f4f4f4,stroke:#777777,color:#1f2937
+    class STORE,SELLERUI,ADMINUI,API,PROF,CAT,REV,SUP,ORD,PAY,DEL,SET,AUTH,BUS,LOG,NOTIF internal
+    class ADMIN,BUY,DELEXT,NOTIFEXT,PAYEXT,SELL,SUPPORT external
+
+    linkStyle 0 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 1 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 2 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 3 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 4 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 5 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 6 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 7 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 8 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 9 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 10 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 11 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 12 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 13 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 14 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 15 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 16 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 17 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 18 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 19 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 20 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 21 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 22 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 23 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 24 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 25 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 26 stroke:#b03a3a,stroke-width:2.5px
+    linkStyle 27 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 28 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 29 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 30 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 31 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 32 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 33 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 34 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 35 stroke:#3a7d44,stroke-width:2.5px
