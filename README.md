@@ -12,6 +12,7 @@ cyber-immunity/
 ├── TS.md
 ├── CONTRIBUTING.md
 ├── system-description.md
+├── report.md # доклад по этапам проекта
 ├── docs/
 │   ├── assignment/
 │   │   └── ТЗ на ДЗ.docx
