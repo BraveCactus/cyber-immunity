@@ -1,4 +1,4 @@
-%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f1ff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 70}}}%%
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#4a7ebb", "lineColor": "#1f2937", "fontFamily": "trebuchet ms, verdana, arial, sans-serif"}, "flowchart": {"nodeSpacing": 40, "rankSpacing": 70}}}%%
 flowchart LR
     BUY["Покупатель"]
     SELL["Продавец"]
@@ -60,9 +60,13 @@ flowchart LR
     BUS -->|уведомление| NOTIF
     BUS -->|журнал| LOG
 
-    classDef internal fill:#ffffff,stroke:#4a7ebb,color:#1f2937
-    classDef external fill:#f4f4f4,stroke:#777777,color:#1f2937
-    class STORE,SELLERUI,ADMINUI,API,PROF,CAT,REV,SUP,ORD,PAY,DEL,SET,AUTH,BUS,LOG,NOTIF internal
+    classDef untrusted fill:#f4cccc,stroke:#b03a3a,color:#1f2937
+    classDef raising fill:#ffe0b2,stroke:#c27c3e,color:#1f2937
+    classDef trusted fill:#d9ead3,stroke:#3a7d44,color:#1f2937
+    classDef external fill:#f4cccc,stroke:#b03a3a,stroke-dasharray: 5 3,color:#1f2937
+    class ADMINUI,CAT,NOTIF,PROF,REV,SELLERUI,STORE,SUP untrusted
+    class API,DEL,ORD,PAY,SET raising
+    class AUTH,BUS,LOG trusted
     class ADMIN,BUY,DELEXT,NOTIFEXT,PAYEXT,SELL,SUPPORT external
 
     linkStyle 0 stroke:#b03a3a,stroke-width:2.5px
@@ -72,30 +76,30 @@ flowchart LR
     linkStyle 4 stroke:#b03a3a,stroke-width:2.5px
     linkStyle 5 stroke:#b03a3a,stroke-width:2.5px
     linkStyle 6 stroke:#b03a3a,stroke-width:2.5px
-    linkStyle 7 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 7 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 8 stroke:#3a7d44,stroke-width:2.5px
-    linkStyle 9 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 10 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 11 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 12 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 13 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 14 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 15 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 16 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 17 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 9 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 10 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 11 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 12 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 13 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 14 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 15 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 16 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 17 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 18 stroke:#b03a3a,stroke-width:2.5px
-    linkStyle 19 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 20 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 19 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 20 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 21 stroke:#b03a3a,stroke-width:2.5px
-    linkStyle 22 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 22 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 23 stroke:#b03a3a,stroke-width:2.5px
     linkStyle 24 stroke:#b03a3a,stroke-width:2.5px
     linkStyle 25 stroke:#b03a3a,stroke-width:2.5px
     linkStyle 26 stroke:#b03a3a,stroke-width:2.5px
-    linkStyle 27 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 28 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 29 stroke:#d4a017,stroke-width:2.5px
-    linkStyle 30 stroke:#d4a017,stroke-width:2.5px
+    linkStyle 27 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 28 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 29 stroke:#3a7d44,stroke-width:2.5px
+    linkStyle 30 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 31 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 32 stroke:#3a7d44,stroke-width:2.5px
     linkStyle 33 stroke:#3a7d44,stroke-width:2.5px
